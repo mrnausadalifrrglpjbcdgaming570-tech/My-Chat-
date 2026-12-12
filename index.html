@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyChat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container" id="app">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <h1 class="brand-title">MyChat</h1>
+          <p class="brand-tagline">Fast. Smart. Connected.</p>
+        </div>
+        <div class="header-actions">
+          <button id="themeToggleBtn" class="icon-btn" title="Toggle Theme">🌙</button>
+          <button id="newActionBtn" class="primary-pill-btn">+ New Chat</button>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search chats, status, or contacts..." />
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="mainContent"></main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-btn active" data-tab="chats">Chats</button>
+      <button class="nav-btn" data-tab="status">Status</button>
+      <button class="nav-btn" data-tab="groups">Groups</button>
+      <button class="nav-btn" data-tab="calls">Calls</button>
+      <button class="nav-btn" data-tab="profile">Profile</button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
