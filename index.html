@@ -9,7 +9,7 @@
 <body>
   <div class="app-container" id="app">
     <!-- Top Header -->
-    <header class="app-header">
+    <header class="app-header" id="mainHeader">
       <div class="header-top">
         <div>
           <h1 class="brand-title">MyChat</h1>
@@ -27,8 +27,30 @@
       </div>
     </header>
 
+    <!-- Active Chat Header (Hidden until a chat is opened) -->
+    <header class="chat-header hidden" id="chatHeader">
+      <button id="backToListBtn" class="icon-btn">←</button>
+      <div class="chat-header-info">
+        <div class="item-name" id="activeChatName">Chat</div>
+        <div class="chat-sub-status" id="activeChatStatus">Online • Smart Mode</div>
+      </div>
+      <div class="header-actions">
+        <button id="pinChatBtn" class="small-chip-btn" title="Pin/Unpin">📌 Pin</button>
+        <button id="disappearToggleBtn" class="small-chip-btn" title="Disappearing Timer">⏳ Off</button>
+      </div>
+    </header>
+
     <!-- Main Content Area -->
     <main class="main-content" id="mainContent"></main>
+
+    <!-- Chat View + Composer (Hidden until a chat is opened) -->
+    <section class="chat-view hidden" id="chatView">
+      <div class="messages-list" id="messagesList"></div>
+      <form class="composer-bar" id="messageForm">
+        <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off" required />
+        <button type="submit" class="send-btn">Send</button>
+      </form>
+    </section>
 
     <!-- Bottom Navigation -->
     <nav class="bottom-nav" id="bottomNav">
