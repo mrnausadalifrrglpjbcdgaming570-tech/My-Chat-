@@ -39,6 +39,22 @@ const defaultState = {
         { id: 301, sender: "in", text: "Status dekha kya?", time: "10:35 AM", edited: false }
       ]
     }
+  ],
+  statuses: [
+    {
+      id: 11,
+      author: "Arman",
+      text: "MyChat ka naya update test kar raha hoon!",
+      bg: "#008069",
+      time: "Today, 10:15 AM"
+    },
+    {
+      id: 12,
+      author: "Rahul",
+      text: "Aaj shaam ko milte hain!",
+      bg: "#1d4ed8",
+      time: "Today, 11:05 AM"
+    }
   ]
 };
 
@@ -124,6 +140,25 @@ function closeChat() {
   render();
 }
 
+function addStatusItem() {
+  const text = prompt("Apna naya Status likhein:");
+  if (!text || !text.trim()) return;
+
+  const colors = ["#008069", "#1d4ed8", "#7c3aed", "#b45309", "#be123c"];
+  const chosenBg = colors[Math.floor(Math.random() * colors.length)];
+
+  state.statuses.unshift({
+    id: Date.now(),
+    author: state.profile.name || "MyChat User",
+    text: text.trim(),
+    bg: chosenBg,
+    time: `Today, ${nowTime()}`
+  });
+  state.activeTab = "status";
+  saveState();
+  render();
+}
+
 function renderChatRoom() {
   const chat = getActiveChat();
   if (!chat) {
@@ -192,6 +227,10 @@ function renderMainTabs() {
   if (mainContent) mainContent.classList.remove("hidden");
   if (bottomNav) bottomNav.classList.remove("hidden");
 
+  if (newActionBtn) {
+    newActionBtn.textContent = state.activeTab === "status" ? "+ Add Status" : "+ New Chat";
+  }
+
   if (!mainContent) return;
 
   const q = (state.search || "").toLowerCase().trim();
@@ -231,10 +270,87 @@ function renderMainTabs() {
       el.addEventListener("click", () => openChat(Number(el.dataset.chatId)));
     });
   } else if (state.activeTab === "status") {
+    const filteredStatuses = (state.statuses || []).filter(
+      (s) =>
+        s.author.toLowerCase().includes(q) ||
+        s.text.toLowerCase().includes(q)
+    );
+
     mainContent.innerHTML = `
-      <div class="section-title">Status</div>
-      <div class="empty-state">Status feature agle step mein joda jayega.</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div class="section-title" style="margin-bottom:0;">Status (${filteredStatuses.length})</div>
+        <button type="button" class="primary-pill-btn" id="inlineAddStatusBtn" style="background:var(--primary);color:#fff;">+ New Status</button>
+      </div>
+      ${
+        filteredStatuses.length
+          ? filteredStatuses
+              .map(
+                (st) => `
+            <div class="list-item" data-status-id="${st.id}" style="align-items:flex-start;">
+              <div class="avatar" style="background:${st.bg || "#008069"};color:#fff;">${getInitial(st.author)}</div>
+              <div class="item-info">
+                <div class="item-row">
+                  <span class="item-name">${st.author}</span>
+                  <span class="item-time">${st.time}</span>
+                </div>
+                <div style="margin-top:6px;padding:12px;border-radius:12px;background:${st.bg || "#008069"};color:#fff;font-weight:600;font-size:0.95rem;">
+                  ${st.text}
+                </div>
+                <div class="msg-actions" style="margin-top:6px;">
+                  <button type="button" class="msg-action-link" data-reply-status="${st.id}">Reply</button>
+                  <button type="button" class="msg-action-link" data-del-status="${st.id}">Delete</button>
+                </div>
+              </div>
+            </div>
+          `
+              )
+              .join("")
+          : `<div class="empty-state">Abhi koi status nahi hai. Naya status jodein!</div>`
+      }
     `;
+
+    const inlineBtn = document.getElementById("inlineAddStatusBtn");
+    if (inlineBtn) inlineBtn.addEventListener("click", addStatusItem);
+
+    mainContent.querySelectorAll("[data-reply-status]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const st = state.statuses.find((item) => String(item.id) === btn.dataset.replyStatus);
+        if (!st) return;
+        const reply = prompt(`"${st.author}" ke status par kya reply bhejna hai?`);
+        if (!reply || !reply.trim()) return;
+
+        let targetChat = state.chats.find((c) => c.name.toLowerCase() === st.author.toLowerCase());
+        if (!targetChat) {
+          targetChat = {
+            id: Date.now(),
+            name: st.author,
+            pinned: false,
+            disappearSec: 0,
+            messages: []
+          };
+          state.chats.unshift(targetChat);
+        }
+        targetChat.messages.push({
+          id: Date.now() + 1,
+          sender: "out",
+          text: `Status reply ("${st.text}"): ${reply.trim()}`,
+          time: nowTime(),
+          edited: false
+        });
+        saveState();
+        openChat(targetChat.id);
+      });
+    });
+
+    mainContent.querySelectorAll("[data-del-status]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.statuses = state.statuses.filter((item) => String(item.id) !== btn.dataset.delStatus);
+        saveState();
+        render();
+      });
+    });
   } else if (state.activeTab === "groups") {
     mainContent.innerHTML = `
       <div class="section-title">Groups</div>
@@ -295,6 +411,10 @@ if (themeToggleBtn) {
 
 if (newActionBtn) {
   newActionBtn.addEventListener("click", () => {
+    if (state.activeTab === "status") {
+      addStatusItem();
+      return;
+    }
     const name = prompt("Nayi chat ke liye naam likhein:");
     if (name && name.trim()) {
       const newChat = {
