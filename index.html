@@ -1,67 +1,763 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MyChat</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>MyChat - Fast. Smart. Connected.</title>
+  <style>
+    :root {
+      --primary: #0b6e4f;
+      --primary-dark: #074f38;
+      --bg: #f5f7f6;
+      --card: #ffffff;
+      --text: #111827;
+      --subtext: #6b7280;
+      --border: #e5e7eb;
+      --ring-grad: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --mychat-grad: linear-gradient(135deg, #10b981, #059669, #2563eb);
+    }
+
+    body.dark {
+      --bg: #0f1419;
+      --card: #182026;
+      --text: #f3f4f6;
+      --subtext: #9ca3af;
+      --border: #2a343d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 75px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* Header */
+    .header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .brand h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand p {
+      font-size: 12px;
+      opacity: 0.88;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fde047;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .add-top-btn {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      background: #fff;
+      color: #111827;
+    }
+
+    /* Instagram Style Story Tray */
+    .story-tray-wrapper {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0 12px;
+    }
+
+    .story-tray {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 0 16px;
+      scrollbar-width: none;
+    }
+
+    .story-tray::-webkit-scrollbar {
+      display: none;
+    }
+
+    .story-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 74px;
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .story-ring {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--ring-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .story-item:active .story-ring {
+      transform: scale(0.94);
+    }
+
+    .story-ring.no-story {
+      background: var(--border);
+      padding: 2px;
+    }
+
+    .story-ring.seen {
+      background: #9ca3af;
+    }
+
+    .story-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2.5px solid var(--card);
+      object-fit: cover;
+      background: #1f2937;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .plus-badge {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #111827;
+      border: 2px solid var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    .story-name {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text);
+      width: 100%;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Status Feed Section */
+    .section {
+      padding: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .new-status-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .status-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .status-time {
+      font-size: 12px;
+      color: var(--subtext);
+    }
+
+    .status-bubble {
+      padding: 14px;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .status-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .status-actions button {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    /* Fullscreen Story Viewer Modal */
+    .story-viewer {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      color: #fff;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 16px 24px;
+    }
+
+    .story-viewer.active {
+      display: flex;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #fff;
+    }
+
+    .viewer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .viewer-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .close-viewer {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    .viewer-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      font-size: 24px;
+      font-weight: 700;
+      border-radius: 20px;
+      margin: 16px 0;
+    }
+
+    .viewer-reply {
+      display: flex;
+      gap: 8px;
+    }
+
+    .viewer-reply input {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      outline: none;
+    }
+
+    .viewer-reply button {
+      padding: 0 18px;
+      border-radius: 999px;
+      border: none;
+      background: #10b981;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Add Status Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .modal-box h3 {
+      margin-bottom: 12px;
+    }
+
+    .modal-box input,
+    .modal-box textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .color-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .color-dot.selected {
+      border-color: var(--text);
+      transform: scale(1.1);
+    }
+
+    .modal-btns {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+    }
+
+    .nav-item {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--subtext);
+      text-decoration: none;
+      padding-bottom: 4px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+    }
+  </style>
 </head>
 <body>
-  <div class="app-container" id="app">
-    <!-- Top Header -->
-    <header class="app-header" id="mainHeader">
-      <div class="header-top">
-        <div>
-          <h1 class="brand-title">MyChat</h1>
-          <p class="brand-tagline">Fast. Smart. Connected.</p>
-        </div>
-        <div class="header-actions">
-          <button id="themeToggleBtn" class="icon-btn" title="Toggle Theme">🌙</button>
-          <button id="newActionBtn" class="primary-pill-btn">+ New Chat</button>
-        </div>
-      </div>
 
-      <!-- Search Input -->
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search chats, status, or contacts..." />
-      </div>
-    </header>
-
-    <!-- Active Chat Header (Hidden until a chat is opened) -->
-    <header class="chat-header hidden" id="chatHeader">
-      <button id="backToListBtn" class="icon-btn">←</button>
-      <div class="chat-header-info">
-        <div class="item-name" id="activeChatName">Chat</div>
-        <div class="chat-sub-status" id="activeChatStatus">Online • Smart Mode</div>
+  <!-- Top Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <h1>MyChat</h1>
+        <p>Fast. Smart. Connected.</p>
       </div>
       <div class="header-actions">
-        <button id="pinChatBtn" class="small-chip-btn" title="Pin/Unpin">📌 Pin</button>
-        <button id="disappearToggleBtn" class="small-chip-btn" title="Disappearing Timer">⏳ Off</button>
+        <button class="theme-btn" id="themeToggle" title="Dark Mode">🌙</button>
+        <button class="add-top-btn" onclick="openAddModal()">+ Add Status</button>
       </div>
-    </header>
+    </div>
+    <input type="text" class="search-box" id="searchInput" placeholder="Search chats, status, or contacts..." oninput="renderAll()" />
+  </header>
 
-    <!-- Main Content Area -->
-    <main class="main-content" id="mainContent"></main>
+  <!-- Instagram-Style Horizontal Story Tray -->
+  <section class="story-tray-wrapper">
+    <div class="story-tray" id="storyTray"></div>
+  </section>
 
-    <!-- Chat View + Composer (Hidden until a chat is opened) -->
-    <section class="chat-view hidden" id="chatView">
-      <div class="messages-list" id="messagesList"></div>
-      <form class="composer-bar" id="messageForm">
-        <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off" required />
-        <button type="submit" class="send-btn">Send</button>
-      </form>
-    </section>
+  <!-- Status List -->
+  <main class="section">
+    <div class="section-header">
+      <h2 id="statusCount">Status (0)</h2>
+      <button class="new-status-btn" onclick="openAddModal()">+ New Status</button>
+    </div>
+    <div id="statusFeed"></div>
+  </main>
 
-    <!-- Bottom Navigation -->
-    <nav class="bottom-nav" id="bottomNav">
-      <button class="nav-btn active" data-tab="chats">Chats</button>
-      <button class="nav-btn" data-tab="status">Status</button>
-      <button class="nav-btn" data-tab="groups">Groups</button>
-      <button class="nav-btn" data-tab="calls">Calls</button>
-      <button class="nav-btn" data-tab="profile">Profile</button>
-    </nav>
+  <!-- Fullscreen Story Viewer -->
+  <div class="story-viewer" id="storyViewer">
+    <div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="viewer-top">
+        <div class="viewer-user">
+          <div class="mini-avatar" id="viewerAvatar">A</div>
+          <div>
+            <div id="viewerName" style="font-weight:700;">Arman</div>
+            <div id="viewerTime" style="font-size:12px; opacity:0.75;">Today, 10:15 AM</div>
+          </div>
+        </div>
+        <button class="close-viewer" onclick="closeViewer()">×</button>
+      </div>
+    </div>
+
+    <div class="viewer-content" id="viewerContent">
+      MyChat ka naya update test kar raha hoon!
+    </div>
+
+    <div class="viewer-reply">
+      <input type="text" id="replyInput" placeholder="Reply to story..." />
+      <button onclick="sendReply()">Send</button>
+    </div>
   </div>
 
-  <script src="script.js"></script>
+  <!-- Add New Status Modal -->
+  <div class="modal" id="addModal">
+    <div class="modal-box">
+      <h3>Naya Status Lagayein</h3>
+      <input type="text" id="userNameInput" placeholder="Aapka Naam (e.g. You)" value="You" />
+      <textarea id="statusTextInput" rows="3" placeholder="Apna status likhein..."></textarea>
+      <div class="color-row" id="colorPicker">
+        <div class="color-dot selected" style="background:#0b6e4f;" data-color="#0b6e4f"></div>
+        <div class="color-dot" style="background:#1d4ed8;" data-color="#1d4ed8"></div>
+        <div class="color-dot" style="background:#db2777;" data-color="#db2777"></div>
+        <div class="color-dot" style="background:#7c3aed;" data-color="#7c3aed"></div>
+        <div class="color-dot" style="background:#ea580c;" data-color="#ea580c"></div>
+      </div>
+      <div class="modal-btns">
+        <button onclick="closeAddModal()" style="padding:8px 14px; border:none; border-radius:8px; cursor:pointer;">Cancel</button>
+        <button onclick="addStatus()" style="padding:8px 16px; border:none; border-radius:8px; background:#0b6e4f; color:#fff; font-weight:700; cursor:pointer;">Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item">Chats</a>
+    <a href="#" class="nav-item active">Status</a>
+    <a href="#" class="nav-item">Groups</a>
+    <a href="#" class="nav-item">Calls</a>
+    <a href="#" class="nav-item">Profile</a>
+  </nav>
+
+  <script>
+    let stories = JSON.parse(localStorage.getItem("mychat_stories")) || [
+      {
+        id: 1,
+        name: "Arman",
+        time: "Today, 10:15 AM",
+        text: "MyChat ka naya update test kar raha hoon!",
+        color: "#0b6e4f",
+        seen: false,
+        isMine: false
+      },
+      {
+        id: 2,
+        name: "Rahul",
+        time: "Today, 11:05 AM",
+        text: "Aaj shaam ko milte hain!",
+        color: "#1d4ed8",
+        seen: false,
+        isMine: false
+      }
+    ];
+
+    let selectedColor = "#0b6e4f";
+    let timerInterval = null;
+
+    // Color selection
+    document.querySelectorAll(".color-dot").forEach(dot => {
+      dot.addEventListener("click", () => {
+        document.querySelectorAll(".color-dot").forEach(d => d.classList.remove("selected"));
+        dot.classList.add("selected");
+        selectedColor = dot.dataset.color;
+      });
+    });
+
+    // Dark Mode Toggle
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      document.getElementById("themeToggle").textContent =
+        document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+
+    function saveStories() {
+      localStorage.setItem("mychat_stories", JSON.stringify(stories));
+    }
+
+    function renderAll() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const tray = document.getElementById("storyTray");
+      const feed = document.getElementById("statusFeed");
+
+      const filtered = stories.filter(
+        s => s.name.toLowerCase().includes(query) || s.text.toLowerCase().includes(query)
+      );
+
+      document.getElementById("statusCount").textContent = `Status (${filtered.length})`;
+
+      // 1. Render Instagram-style Story Tray
+      const myStory = stories.find(s => s.isMine);
+      let trayHTML = `
+        <div class="story-item" onclick="${myStory ? `openViewer(${myStory.id})` : `openAddModal()`}">
+          <div class="story-ring ${myStory ? (myStory.seen ? 'seen' : '') : 'no-story'}">
+            <div class="story-avatar" style="background:${myStory ? myStory.color : '#1f2937'}">Y</div>
+            <div class="plus-badge" onclick="event.stopPropagation(); openAddModal();">+</div>
+          </div>
+          <span class="story-name">Your story</span>
+        </div>
+      `;
+
+      filtered.filter(s => !s.isMine).forEach(story => {
+        trayHTML += `
+          <div class="story-item" onclick="openViewer(${story.id})">
+            <div class="story-ring ${story.seen ? 'seen' : ''}">
+              <div class="story-avatar" style="background:${story.color}">
+                ${story.name.charAt(0).toUpperCase()}
+              </div>
+            </div>
+            <span class="story-name">${story.name}</span>
+          </div>
+        `;
+      });
+
+      tray.innerHTML = trayHTML;
+
+      // 2. Render Status Cards
+      feed.innerHTML = filtered.map(story => `
+        <div class="status-card">
+          <div class="status-card-top">
+            <div class="user-info">
+              <div class="mini-avatar" style="background:${story.color}">
+                ${story.name.charAt(0).toUpperCase()}
+              </div>
+              <div>
+                <strong>${story.name}</strong>
+              </div>
+            </div>
+            <span class="status-time">${story.time}</span>
+          </div>
+          <div class="status-bubble" style="background:${story.color}" onclick="openViewer(${story.id})">
+            ${story.text}
+          </div>
+          <div class="status-actions">
+            <button onclick="openViewer(${story.id})">Reply</button>
+            <button onclick="deleteStatus(${story.id})">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openAddModal() {
+      document.getElementById("addModal").classList.add("active");
+    }
+
+    function closeAddModal() {
+      document.getElementById("addModal").classList.remove("active");
+    }
+
+    function addStatus() {
+      const name = document.getElementById("userNameInput").value.trim() || "You";
+      const text = document.getElementById("statusTextInput").value.trim();
+      if (!text) return alert("Pehle status text likhein!");
+
+      const now = new Date();
+      const timeStr = "Today, " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      stories.unshift({
+        id: Date.now(),
+        name,
+        time: timeStr,
+        text,
+        color: selectedColor,
+        seen: false,
+        isMine: name.toLowerCase() === "you"
+      });
+
+      document.getElementById("statusTextInput").value = "";
+      saveStories();
+      closeAddModal();
+      renderAll();
+    }
+
+    function deleteStatus(id) {
+      stories = stories.filter(s => s.id !== id);
+      saveStories();
+      renderAll();
+    }
+
+    function openViewer(id) {
+      const story = stories.find(s => s.id === id);
+      if (!story) return;
+
+      story.seen = true;
+      saveStories();
+      renderAll();
+
+      document.getElementById("viewerAvatar").textContent = story.name.charAt(0).toUpperCase();
+      document.getElementById("viewerAvatar").style.background = story.color;
+      document.getElementById("viewerName").textContent = story.name;
+      document.getElementById("viewerTime").textContent = story.time;
+      document.getElementById("viewerContent").textContent = story.text;
+      document.getElementById("viewerContent").style.background = story.color;
+
+      const viewer = document.getElementById("storyViewer");
+      const fill = document.getElementById("progressFill");
+      viewer.classList.add("active");
+
+      clearInterval(timerInterval);
+      let progress = 0;
+      fill.style.width = "0%";
+
+      timerInterval = setInterval(() => {
+        progress += 2;
+        fill.style.width = progress + "%";
+        if (progress >= 100) {
+          closeViewer();
+        }
+      }, 80); // ~4 seconds auto-close
+    }
+
+    function closeViewer() {
+      clearInterval(timerInterval);
+      document.getElementById("storyViewer").classList.remove("active");
+    }
+
+    function sendReply() {
+      const reply = document.getElementById("replyInput").value.trim();
+      if (!reply) return;
+      alert("Reply bhej diya gaya: " + reply);
+      document.getElementById("replyInput").value = "";
+      closeViewer();
+    }
+
+    renderAll();
+  </script>
 </body>
 </html>
