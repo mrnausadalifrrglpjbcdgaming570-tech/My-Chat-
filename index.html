@@ -33,7 +33,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 75px;
+      padding-bottom: 76px;
       transition: background 0.25s, color 0.25s;
     }
 
@@ -104,6 +104,14 @@
       color: #111827;
     }
 
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
     /* WhatsApp-style Logo Story Tray */
     .story-tray-wrapper {
       background: var(--card);
@@ -150,13 +158,13 @@
       transform: scale(0.94);
     }
 
-    .story-ring.no-story {
-      background: #9ca3af;
-      padding: 2px;
-    }
-
+    .story-ring.no-story,
     .story-ring.seen {
       background: #9ca3af;
+    }
+
+    .story-ring.no-story {
+      padding: 2px;
     }
 
     .story-avatar {
@@ -202,6 +210,234 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    /* Section & List Cards for Chats, Groups, Calls, Profile */
+    .section-wrap {
+      padding: 14px 16px;
+    }
+
+    .section-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .section-top-row h2 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .mini-action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .list-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .list-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .circle-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .list-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .list-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .list-sub {
+      font-size: 13px;
+      color: var(--subtext);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .list-meta {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .list-time {
+      font-size: 11.5px;
+      color: var(--subtext);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .unread-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .call-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .profile-card label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--subtext);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .profile-card input,
+    .profile-card textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    /* Chat Drawer / Screen */
+    .chat-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 85;
+      display: none;
+      flex-direction: column;
+    }
+
+    .chat-screen.active {
+      display: flex;
+    }
+
+    .chat-top {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg-bubble {
+      max-width: 78%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .msg-them {
+      background: var(--card);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .msg-me {
+      background: var(--primary);
+      color: #fff;
+      align-self: flex-end;
+    }
+
+    .chat-input-bar {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input-bar input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .chat-input-bar button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* Fullscreen Story Viewer Modal */
@@ -400,17 +636,20 @@
       display: flex;
       justify-content: space-around;
       padding: 10px 0;
+      z-index: 30;
     }
 
-    .nav-item {
+    .nav-btn {
+      background: none;
+      border: none;
       font-size: 13px;
       font-weight: 600;
       color: var(--subtext);
-      text-decoration: none;
       padding-bottom: 4px;
+      cursor: pointer;
     }
 
-    .nav-item.active {
+    .nav-btn.active {
       color: var(--primary);
       border-bottom: 2px solid var(--primary);
     }
@@ -430,13 +669,73 @@
         <button class="add-top-btn" onclick="openAddModal()">+ Add Status</button>
       </div>
     </div>
-    <input type="text" class="search-box" id="searchInput" placeholder="Search chats, status, or contacts..." oninput="renderStories()" />
+    <input type="text" class="search-box" id="searchInput" placeholder="Search chats, status, or contacts..." oninput="handleSearch()" />
   </header>
 
-  <!-- WhatsApp-Style Logo Story Tray Only -->
-  <section class="story-tray-wrapper">
-    <div class="story-tray" id="storyTray"></div>
+  <!-- 1. CHATS TAB -->
+  <section class="tab-panel section-wrap" id="panel-chats">
+    <div class="section-top-row">
+      <h2>Chats</h2>
+      <button class="mini-action-btn" onclick="addNewChat()">+ New Chat</button>
+    </div>
+    <div id="chatsList"></div>
   </section>
+
+  <!-- 2. STATUS TAB (Active by default) -->
+  <section class="tab-panel active" id="panel-status">
+    <div class="story-tray-wrapper">
+      <div class="story-tray" id="storyTray"></div>
+    </div>
+  </section>
+
+  <!-- 3. GROUPS TAB -->
+  <section class="tab-panel section-wrap" id="panel-groups">
+    <div class="section-top-row">
+      <h2>Groups</h2>
+      <button class="mini-action-btn" onclick="addNewGroup()">+ New Group</button>
+    </div>
+    <div id="groupsList"></div>
+  </section>
+
+  <!-- 4. CALLS TAB -->
+  <section class="tab-panel section-wrap" id="panel-calls">
+    <div class="section-top-row">
+      <h2>Calls</h2>
+    </div>
+    <div id="callsList"></div>
+  </section>
+
+  <!-- 5. PROFILE TAB -->
+  <section class="tab-panel section-wrap" id="panel-profile">
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="circle-badge" id="profileAvatarBadge" style="background:#0b6e4f; width:58px; height:58px; font-size:22px;">Y</div>
+        <div>
+          <h2 id="profileDisplayName" style="font-size:18px;">You</h2>
+          <p style="font-size:13px; color:var(--subtext);">MyChat Account</p>
+        </div>
+      </div>
+      <label for="profileNameInput">Naam</label>
+      <input type="text" id="profileNameInput" value="You" />
+      <label for="profileAboutInput">About / Status</label>
+      <textarea id="profileAboutInput" rows="2">Fast. Smart. Connected on MyChat!</textarea>
+      <button class="mini-action-btn" style="padding:10px 18px; font-size:14px;" onclick="saveProfile()">Save Profile</button>
+    </div>
+  </section>
+
+  <!-- Chat Conversation Screen -->
+  <div class="chat-screen" id="chatScreen">
+    <div class="chat-top">
+      <button onclick="closeChatScreen()" style="background:none; border:none; color:#fff; font-size:20px; font-weight:700; cursor:pointer;">← Back</button>
+      <strong id="chatScreenTitle">Arman</strong>
+      <span style="font-size:12px; opacity:0.85;">Online</span>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input-bar">
+      <input type="text" id="chatMsgInput" placeholder="Message likhein..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
+      <button onclick="sendChatMessage()">Send</button>
+    </div>
+  </div>
 
   <!-- Fullscreen Story Viewer -->
   <div class="story-viewer" id="storyViewer">
@@ -491,39 +790,99 @@
 
   <!-- Bottom Navigation -->
   <nav class="bottom-nav">
-    <a href="#" class="nav-item">Chats</a>
-    <a href="#" class="nav-item active">Status</a>
-    <a href="#" class="nav-item">Groups</a>
-    <a href="#" class="nav-item">Calls</a>
-    <a href="#" class="nav-item">Profile</a>
+    <button class="nav-btn" data-tab="chats" onclick="switchTab('chats')">Chats</button>
+    <button class="nav-btn active" data-tab="status" onclick="switchTab('status')">Status</button>
+    <button class="nav-btn" data-tab="groups" onclick="switchTab('groups')">Groups</button>
+    <button class="nav-btn" data-tab="calls" onclick="switchTab('calls')">Calls</button>
+    <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">Profile</button>
   </nav>
 
   <script>
+    let currentTab = "status";
+    let activeChatId = null;
+
     let stories = JSON.parse(localStorage.getItem("mychat_stories")) || [
+      { id: 1, name: "Arman", time: "Today, 10:15 AM", text: "MyChat ka naya update test kar raha hoon!", color: "#0b6e4f", seen: false, isMine: false },
+      { id: 2, name: "Rahul", time: "Today, 11:05 AM", text: "Aaj shaam ko milte hain!", color: "#1d4ed8", seen: false, isMine: false }
+    ];
+
+    let chats = JSON.parse(localStorage.getItem("mychat_chats")) || [
       {
-        id: 1,
+        id: 101,
         name: "Arman",
-        time: "Today, 10:15 AM",
-        text: "MyChat ka naya update test kar raha hoon!",
         color: "#0b6e4f",
-        seen: false,
-        isMine: false
+        time: "10:16 AM",
+        unread: 1,
+        messages: [
+          { from: "them", text: "Bhai MyChat ka status feature kaisa chal raha?" },
+          { from: "me", text: "Bahut badhiya chal raha hai!" }
+        ]
       },
       {
-        id: 2,
+        id: 102,
         name: "Rahul",
-        time: "Today, 11:05 AM",
-        text: "Aaj shaam ko milte hain!",
         color: "#1d4ed8",
-        seen: false,
-        isMine: false
+        time: "11:06 AM",
+        unread: 0,
+        messages: [
+          { from: "them", text: "Aaj shaam ko milte hain!" }
+        ]
       }
     ];
+
+    let groups = JSON.parse(localStorage.getItem("mychat_groups")) || [
+      { id: 201, name: "MyChat Creators", color: "#7c3aed", members: "3 members", lastMsg: "Naya update test kar rahe hain" },
+      { id: 202, name: "Friends Adda", color: "#ea580c", members: "5 members", lastMsg: "Shaam ko plan pakka" }
+    ];
+
+    let calls = JSON.parse(localStorage.getItem("mychat_calls")) || [
+      { id: 301, name: "Arman", color: "#0b6e4f", detail: "Incoming Voice Call • Today, 9:30 AM" },
+      { id: 302, name: "Rahul", color: "#1d4ed8", detail: "Outgoing Call • Yesterday, 8:15 PM" }
+    ];
+
+    let profile = JSON.parse(localStorage.getItem("mychat_profile")) || {
+      name: "You",
+      about: "Fast. Smart. Connected on MyChat!"
+    };
 
     let selectedColor = "#db2777";
     let activeStoryId = null;
     let timerInterval = null;
 
+    function saveAll() {
+      localStorage.setItem("mychat_stories", JSON.stringify(stories));
+      localStorage.setItem("mychat_chats", JSON.stringify(chats));
+      localStorage.setItem("mychat_groups", JSON.stringify(groups));
+      localStorage.setItem("mychat_calls", JSON.stringify(calls));
+      localStorage.setItem("mychat_profile", JSON.stringify(profile));
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.remove("active");
+      });
+
+      const target = document.getElementById("panel-" + tabName);
+      if (target) target.classList.add("active");
+
+      handleSearch();
+    }
+
+    function handleSearch() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      renderStories(q);
+      renderChats(q);
+      renderGroups(q);
+      renderCalls(q);
+    }
+
+    // Color picker & theme
     document.querySelectorAll(".color-dot").forEach(dot => {
       dot.addEventListener("click", () => {
         document.querySelectorAll(".color-dot").forEach(d => d.classList.remove("selected"));
@@ -538,14 +897,9 @@
         document.body.classList.contains("dark") ? "☀️" : "🌙";
     });
 
-    function saveStories() {
-      localStorage.setItem("mychat_stories", JSON.stringify(stories));
-    }
-
-    function renderStories() {
-      const query = document.getElementById("searchInput").value.toLowerCase();
+    // Stories
+    function renderStories(query = "") {
       const tray = document.getElementById("storyTray");
-
       const filtered = stories.filter(
         s => s.name.toLowerCase().includes(query) || s.text.toLowerCase().includes(query)
       );
@@ -554,7 +908,7 @@
       let trayHTML = `
         <div class="story-item" onclick="${myStory ? `openViewer(${myStory.id})` : `openAddModal()`}">
           <div class="story-ring ${myStory ? (myStory.seen ? 'seen' : '') : 'no-story'}">
-            <div class="story-avatar" style="background:${myStory ? myStory.color : '#db2777'}">Y</div>
+            <div class="story-avatar" style="background:${myStory ? myStory.color : '#db2777'}">${(profile.name || 'Y').charAt(0).toUpperCase()}</div>
             <div class="plus-badge" onclick="event.stopPropagation(); openAddModal();">+</div>
           </div>
           <span class="story-name">Your story</span>
@@ -577,6 +931,177 @@
       tray.innerHTML = trayHTML;
     }
 
+    // Chats
+    function renderChats(query = "") {
+      const el = document.getElementById("chatsList");
+      const list = chats.filter(c => {
+        const last = c.messages[c.messages.length - 1]?.text || "";
+        return c.name.toLowerCase().includes(query) || last.toLowerCase().includes(query);
+      });
+
+      el.innerHTML = list.map(chat => {
+        const lastMsg = chat.messages[chat.messages.length - 1]?.text || "Nayi chat";
+        return `
+          <div class="list-card" onclick="openChat(${chat.id})">
+            <div class="list-left">
+              <div class="circle-badge" style="background:${chat.color}">${chat.name.charAt(0).toUpperCase()}</div>
+              <div class="list-text">
+                <div class="list-title">${chat.name}</div>
+                <div class="list-sub">${lastMsg}</div>
+              </div>
+            </div>
+            <div class="list-meta">
+              <span class="list-time">${chat.time}</span>
+              ${chat.unread ? `<span class="unread-pill">${chat.unread}</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("") || `<p style="color:var(--subtext); font-size:14px;">Koi chat nahi mili.</p>`;
+    }
+
+    function openChat(id) {
+      const chat = chats.find(c => c.id === id);
+      if (!chat) return;
+      activeChatId = id;
+      chat.unread = 0;
+      saveAll();
+      renderChats();
+
+      document.getElementById("chatScreenTitle").textContent = chat.name;
+      renderChatMessages(chat);
+      document.getElementById("chatScreen").classList.add("active");
+    }
+
+    function renderChatMessages(chat) {
+      const box = document.getElementById("chatMessages");
+      box.innerHTML = chat.messages.map(m => `
+        <div class="msg-bubble ${m.from === 'me' ? 'msg-me' : 'msg-them'}">${m.text}</div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function closeChatScreen() {
+      activeChatId = null;
+      document.getElementById("chatScreen").classList.remove("active");
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById("chatMsgInput");
+      const text = input.value.trim();
+      if (!text || activeChatId === null) return;
+
+      const chat = chats.find(c => c.id === activeChatId);
+      if (!chat) return;
+
+      chat.messages.push({ from: "me", text });
+      chat.time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      input.value = "";
+      saveAll();
+      renderChatMessages(chat);
+      renderChats();
+    }
+
+    function addNewChat() {
+      const name = prompt("Dost ka naam likhein:");
+      if (!name || !name.trim()) return;
+      const colors = ["#0b6e4f", "#1d4ed8", "#db2777", "#7c3aed", "#ea580c"];
+      const color = colors[chats.length % colors.length];
+      const newChat = {
+        id: Date.now(),
+        name: name.trim(),
+        color,
+        time: "Just now",
+        unread: 0,
+        messages: [{ from: "them", text: "Hello! MyChat par connect ho gaye." }]
+      };
+      chats.unshift(newChat);
+      saveAll();
+      renderChats();
+      openChat(newChat.id);
+    }
+
+    // Groups
+    function renderGroups(query = "") {
+      const el = document.getElementById("groupsList");
+      const list = groups.filter(g => g.name.toLowerCase().includes(query) || g.lastMsg.toLowerCase().includes(query));
+      el.innerHTML = list.map(g => `
+        <div class="list-card" onclick="alert('${g.name} — ${g.members}')">
+          <div class="list-left">
+            <div class="circle-badge" style="background:${g.color}">${g.name.charAt(0).toUpperCase()}</div>
+            <div class="list-text">
+              <div class="list-title">${g.name}</div>
+              <div class="list-sub">${g.lastMsg}</div>
+            </div>
+          </div>
+          <span class="list-time">${g.members}</span>
+        </div>
+      `).join("");
+    }
+
+    function addNewGroup() {
+      const name = prompt("Group ka naam likhein:");
+      if (!name || !name.trim()) return;
+      groups.unshift({
+        id: Date.now(),
+        name: name.trim(),
+        color: "#0b6e4f",
+        members: "1 member",
+        lastMsg: "Group abhi banaya gaya"
+      });
+      saveAll();
+      renderGroups();
+    }
+
+    // Calls
+    function renderCalls(query = "") {
+      const el = document.getElementById("callsList");
+      const list = calls.filter(c => c.name.toLowerCase().includes(query));
+      el.innerHTML = list.map(c => `
+        <div class="list-card">
+          <div class="list-left">
+            <div class="circle-badge" style="background:${c.color}">${c.name.charAt(0).toUpperCase()}</div>
+            <div class="list-text">
+              <div class="list-title">${c.name}</div>
+              <div class="list-sub">${c.detail}</div>
+            </div>
+          </div>
+          <button class="call-btn" onclick="startCall('${c.name}')">Call</button>
+        </div>
+      `).join("");
+    }
+
+    function startCall(name) {
+      calls.unshift({
+        id: Date.now(),
+        name,
+        color: "#0b6e4f",
+        detail: "Outgoing Call • Just now"
+      });
+      saveAll();
+      renderCalls();
+      alert(name + " ko call lagayi ja rahi hai...");
+    }
+
+    // Profile
+    function loadProfile() {
+      document.getElementById("profileNameInput").value = profile.name;
+      document.getElementById("profileAboutInput").value = profile.about;
+      document.getElementById("profileDisplayName").textContent = profile.name || "You";
+      const badge = document.getElementById("profileAvatarBadge");
+      badge.textContent = (profile.name || "Y").charAt(0).toUpperCase();
+    }
+
+    function saveProfile() {
+      const name = document.getElementById("profileNameInput").value.trim() || "You";
+      const about = document.getElementById("profileAboutInput").value.trim();
+      profile = { name, about };
+      saveAll();
+      loadProfile();
+      renderStories();
+      alert("Profile save ho gayi!");
+    }
+
+    // Story Modal & Viewer
     function openAddModal() {
       document.getElementById("addModal").classList.add("active");
     }
@@ -604,15 +1129,15 @@
       });
 
       document.getElementById("statusTextInput").value = "";
-      saveStories();
+      saveAll();
       closeAddModal();
-      renderStories();
+      switchTab("status");
     }
 
     function deleteCurrentStory() {
       if (activeStoryId === null) return;
       stories = stories.filter(s => s.id !== activeStoryId);
-      saveStories();
+      saveAll();
       closeViewer();
       renderStories();
     }
@@ -623,7 +1148,7 @@
 
       activeStoryId = id;
       story.seen = true;
-      saveStories();
+      saveAll();
       renderStories();
 
       document.getElementById("viewerAvatar").textContent = story.name.charAt(0).toUpperCase();
@@ -664,7 +1189,8 @@
       closeViewer();
     }
 
-    renderStories();
+    loadProfile();
+    handleSearch();
   </script>
 </body>
 </html>
