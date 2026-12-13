@@ -7,14 +7,12 @@
   <style>
     :root {
       --primary: #0b6e4f;
-      --primary-dark: #074f38;
       --bg: #f5f7f6;
       --card: #ffffff;
       --text: #111827;
       --subtext: #6b7280;
       --border: #e5e7eb;
       --ring-grad: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-      --mychat-grad: linear-gradient(135deg, #10b981, #059669, #2563eb);
     }
 
     body.dark {
@@ -106,16 +104,16 @@
       color: #111827;
     }
 
-    /* Instagram Style Story Tray */
+    /* WhatsApp-style Logo Story Tray */
     .story-tray-wrapper {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 14px 0 12px;
+      padding: 16px 0 14px;
     }
 
     .story-tray {
       display: flex;
-      gap: 14px;
+      gap: 16px;
       overflow-x: auto;
       padding: 0 16px;
       scrollbar-width: none;
@@ -129,7 +127,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: 74px;
+      width: 76px;
       flex-shrink: 0;
       cursor: pointer;
       user-select: none;
@@ -137,8 +135,8 @@
 
     .story-ring {
       position: relative;
-      width: 68px;
-      height: 68px;
+      width: 70px;
+      height: 70px;
       border-radius: 50%;
       padding: 3px;
       background: var(--ring-grad);
@@ -153,7 +151,7 @@
     }
 
     .story-ring.no-story {
-      background: var(--border);
+      background: #9ca3af;
       padding: 2px;
     }
 
@@ -173,7 +171,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 20px;
+      font-size: 21px;
     }
 
     .plus-badge {
@@ -195,105 +193,15 @@
     }
 
     .story-name {
-      margin-top: 6px;
-      font-size: 12px;
+      margin-top: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
       color: var(--text);
       width: 100%;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    /* Status Feed Section */
-    .section {
-      padding: 16px;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .section-header h2 {
-      font-size: 18px;
-      font-weight: 800;
-    }
-
-    .new-status-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .status-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .status-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .user-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .mini-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .status-time {
-      font-size: 12px;
-      color: var(--subtext);
-    }
-
-    .status-bubble {
-      padding: 14px;
-      border-radius: 12px;
-      color: #fff;
-      font-weight: 600;
-      font-size: 14px;
-      line-height: 1.4;
-      cursor: pointer;
-    }
-
-    .status-actions {
-      display: flex;
-      gap: 14px;
-      margin-top: 10px;
-    }
-
-    .status-actions button {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 12.5px;
-      cursor: pointer;
     }
 
     /* Fullscreen Story Viewer Modal */
@@ -340,12 +248,42 @@
       gap: 10px;
     }
 
+    .mini-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viewer-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .delete-story-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .close-viewer {
       background: none;
       border: none;
       color: #fff;
-      font-size: 26px;
+      font-size: 28px;
       cursor: pointer;
+      line-height: 1;
     }
 
     .viewer-content {
@@ -492,22 +430,13 @@
         <button class="add-top-btn" onclick="openAddModal()">+ Add Status</button>
       </div>
     </div>
-    <input type="text" class="search-box" id="searchInput" placeholder="Search chats, status, or contacts..." oninput="renderAll()" />
+    <input type="text" class="search-box" id="searchInput" placeholder="Search chats, status, or contacts..." oninput="renderStories()" />
   </header>
 
-  <!-- Instagram-Style Horizontal Story Tray -->
+  <!-- WhatsApp-Style Logo Story Tray Only -->
   <section class="story-tray-wrapper">
     <div class="story-tray" id="storyTray"></div>
   </section>
-
-  <!-- Status List -->
-  <main class="section">
-    <div class="section-header">
-      <h2 id="statusCount">Status (0)</h2>
-      <button class="new-status-btn" onclick="openAddModal()">+ New Status</button>
-    </div>
-    <div id="statusFeed"></div>
-  </main>
 
   <!-- Fullscreen Story Viewer -->
   <div class="story-viewer" id="storyViewer">
@@ -523,7 +452,10 @@
             <div id="viewerTime" style="font-size:12px; opacity:0.75;">Today, 10:15 AM</div>
           </div>
         </div>
-        <button class="close-viewer" onclick="closeViewer()">×</button>
+        <div class="viewer-controls">
+          <button class="delete-story-btn" onclick="deleteCurrentStory()">Delete</button>
+          <button class="close-viewer" onclick="closeViewer()">×</button>
+        </div>
       </div>
     </div>
 
@@ -544,9 +476,9 @@
       <input type="text" id="userNameInput" placeholder="Aapka Naam (e.g. You)" value="You" />
       <textarea id="statusTextInput" rows="3" placeholder="Apna status likhein..."></textarea>
       <div class="color-row" id="colorPicker">
-        <div class="color-dot selected" style="background:#0b6e4f;" data-color="#0b6e4f"></div>
+        <div class="color-dot selected" style="background:#db2777;" data-color="#db2777"></div>
+        <div class="color-dot" style="background:#0b6e4f;" data-color="#0b6e4f"></div>
         <div class="color-dot" style="background:#1d4ed8;" data-color="#1d4ed8"></div>
-        <div class="color-dot" style="background:#db2777;" data-color="#db2777"></div>
         <div class="color-dot" style="background:#7c3aed;" data-color="#7c3aed"></div>
         <div class="color-dot" style="background:#ea580c;" data-color="#ea580c"></div>
       </div>
@@ -588,10 +520,10 @@
       }
     ];
 
-    let selectedColor = "#0b6e4f";
+    let selectedColor = "#db2777";
+    let activeStoryId = null;
     let timerInterval = null;
 
-    // Color selection
     document.querySelectorAll(".color-dot").forEach(dot => {
       dot.addEventListener("click", () => {
         document.querySelectorAll(".color-dot").forEach(d => d.classList.remove("selected"));
@@ -600,7 +532,6 @@
       });
     });
 
-    // Dark Mode Toggle
     document.getElementById("themeToggle").addEventListener("click", () => {
       document.body.classList.toggle("dark");
       document.getElementById("themeToggle").textContent =
@@ -611,23 +542,19 @@
       localStorage.setItem("mychat_stories", JSON.stringify(stories));
     }
 
-    function renderAll() {
+    function renderStories() {
       const query = document.getElementById("searchInput").value.toLowerCase();
       const tray = document.getElementById("storyTray");
-      const feed = document.getElementById("statusFeed");
 
       const filtered = stories.filter(
         s => s.name.toLowerCase().includes(query) || s.text.toLowerCase().includes(query)
       );
 
-      document.getElementById("statusCount").textContent = `Status (${filtered.length})`;
-
-      // 1. Render Instagram-style Story Tray
       const myStory = stories.find(s => s.isMine);
       let trayHTML = `
         <div class="story-item" onclick="${myStory ? `openViewer(${myStory.id})` : `openAddModal()`}">
           <div class="story-ring ${myStory ? (myStory.seen ? 'seen' : '') : 'no-story'}">
-            <div class="story-avatar" style="background:${myStory ? myStory.color : '#1f2937'}">Y</div>
+            <div class="story-avatar" style="background:${myStory ? myStory.color : '#db2777'}">Y</div>
             <div class="plus-badge" onclick="event.stopPropagation(); openAddModal();">+</div>
           </div>
           <span class="story-name">Your story</span>
@@ -648,30 +575,6 @@
       });
 
       tray.innerHTML = trayHTML;
-
-      // 2. Render Status Cards
-      feed.innerHTML = filtered.map(story => `
-        <div class="status-card">
-          <div class="status-card-top">
-            <div class="user-info">
-              <div class="mini-avatar" style="background:${story.color}">
-                ${story.name.charAt(0).toUpperCase()}
-              </div>
-              <div>
-                <strong>${story.name}</strong>
-              </div>
-            </div>
-            <span class="status-time">${story.time}</span>
-          </div>
-          <div class="status-bubble" style="background:${story.color}" onclick="openViewer(${story.id})">
-            ${story.text}
-          </div>
-          <div class="status-actions">
-            <button onclick="openViewer(${story.id})">Reply</button>
-            <button onclick="deleteStatus(${story.id})">Delete</button>
-          </div>
-        </div>
-      `).join("");
     }
 
     function openAddModal() {
@@ -703,22 +606,25 @@
       document.getElementById("statusTextInput").value = "";
       saveStories();
       closeAddModal();
-      renderAll();
+      renderStories();
     }
 
-    function deleteStatus(id) {
-      stories = stories.filter(s => s.id !== id);
+    function deleteCurrentStory() {
+      if (activeStoryId === null) return;
+      stories = stories.filter(s => s.id !== activeStoryId);
       saveStories();
-      renderAll();
+      closeViewer();
+      renderStories();
     }
 
     function openViewer(id) {
       const story = stories.find(s => s.id === id);
       if (!story) return;
 
+      activeStoryId = id;
       story.seen = true;
       saveStories();
-      renderAll();
+      renderStories();
 
       document.getElementById("viewerAvatar").textContent = story.name.charAt(0).toUpperCase();
       document.getElementById("viewerAvatar").style.background = story.color;
@@ -741,11 +647,12 @@
         if (progress >= 100) {
           closeViewer();
         }
-      }, 80); // ~4 seconds auto-close
+      }, 80);
     }
 
     function closeViewer() {
       clearInterval(timerInterval);
+      activeStoryId = null;
       document.getElementById("storyViewer").classList.remove("active");
     }
 
@@ -757,7 +664,7 @@
       closeViewer();
     }
 
-    renderAll();
+    renderStories();
   </script>
 </body>
 </html>
